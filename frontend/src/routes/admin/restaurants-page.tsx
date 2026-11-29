@@ -35,6 +35,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 import {
   Select,
@@ -322,6 +323,19 @@ export function RestaurantsPage() {
                       ? t('restaurants.active')
                       : t('restaurants.inactive')}
                   </Badge>
+                  <label className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                    <Switch
+                      checked={restaurant.isDemo ?? false}
+                      onCheckedChange={(isDemo) =>
+                        void update({ id: restaurant.id, isDemo })
+                      }
+                      disabled={updateState.isLoading}
+                      aria-label={t('restaurants.demoAria', {
+                        name: restaurant.name,
+                      })}
+                    />
+                    {t('restaurants.demo')}
+                  </label>
                 </TableCell>
                 <TableCell className="space-x-1 whitespace-nowrap text-right">
                   <Button
