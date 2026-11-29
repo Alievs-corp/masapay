@@ -101,6 +101,9 @@ public class PlatformRestaurantService {
 		if (request.active() != null) {
 			restaurant.setActive(request.active());
 		}
+		if (request.demo() != null) {
+			restaurant.setDemo(request.demo());
+		}
 		return view(restaurantRepository.save(restaurant));
 	}
 

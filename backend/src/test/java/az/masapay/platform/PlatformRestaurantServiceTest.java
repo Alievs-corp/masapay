@@ -124,13 +124,34 @@ class PlatformRestaurantServiceTest {
 		dolma.setName("Dolma");
 		when(restaurantRepository.findById(dolma.getId())).thenReturn(Optional.of(dolma));
 
-		PlatformRestaurantView off = service.update(dolma.getId(), new UpdateRestaurantRequest("Dolma Restoran", false),
-				superAdmin);
+		PlatformRestaurantView off = service.update(dolma.getId(),
+				new UpdateRestaurantRequest("Dolma Restoran", false, null), superAdmin);
 
 		assertThat(off.name()).isEqualTo("Dolma Restoran");
 		assertThat(off.active()).isFalse();
-		assertStatus(() -> service.update(dolma.getId(), new UpdateRestaurantRequest("  ", null), superAdmin),
+		assertStatus(() -> service.update(dolma.getId(), new UpdateRestaurantRequest("  ", null, null), superAdmin),
 				HttpStatus.BAD_REQUEST);
+	}
+
+	@Test
+	void onlyTheSuperAdminMarksARestaurantAsDemo() {
+		Restaurant dolma = new Restaurant();
+		dolma.setId(UUID.randomUUID());
+		dolma.setName("Dolma");
+		when(restaurantRepository.findById(dolma.getId())).thenReturn(Optional.of(dolma));
+
+		assertStatus(() -> service.update(dolma.getId(), new UpdateRestaurantRequest(null, null, true), manager),
+				HttpStatus.FORBIDDEN);
+		assertThat(dolma.isDemo()).isFalse();
+
+		PlatformRestaurantView demo = service.update(dolma.getId(), new UpdateRestaurantRequest(null, null, true),
+				superAdmin);
+		assertThat(demo.demo()).isTrue();
+		assertThat(demo.name()).isEqualTo("Dolma");
+		assertThat(demo.active()).isTrue();
+
+		assertThat(service.update(dolma.getId(), new UpdateRestaurantRequest(null, null, false), superAdmin).demo())
+				.isFalse();
 	}
 
 	@Test
