@@ -14,6 +14,8 @@ export interface RestaurantSummary {
   subscriptionStatus: SubscriptionStatus
   /** "YYYY-MM-DD", null when there was never a subscription. */
   subscriptionEndsOn: string | null
+  /** A demo restaurant (set by the super admin) can be reset with one button. */
+  isDemo?: boolean
 }
 
 export interface IntegrationSettings {

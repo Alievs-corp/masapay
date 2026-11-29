@@ -61,4 +61,40 @@ export default {
     saved: 'Şifrə dəyişdirildi.',
     failed: 'Şifrəni dəyişmək alınmadı. Yenidən cəhd edin.',
   },
+  demo: {
+    title: 'Demo rejimi',
+    description:
+      'Bu demo restorandır. Təqdimatdan əvvəl bir düymə ilə hər şeyi təzə demo vəziyyətinə qaytarın və qonaq linklərini paylaşın.',
+    reservationLink: 'Rezervasiya linki',
+    tableLink: 'Masa linki ({{label}})',
+    copyAria: '{{label}} kopyala',
+    openAria: '{{label}} yeni pəncərədə aç',
+    copied: 'Kopyalandı.',
+    reset: 'Demonu sıfırla',
+    resetting: 'Sıfırlanır...',
+    confirm: 'Bəli, sıfırla',
+    cancel: 'Ləğv et',
+    confirmTitle: 'Demonu sıfırlamaq?',
+    confirmDescription:
+      'Bu əməliyyat yalnız bu demo restorana aiddir və geri qaytarılmır.',
+    deletedTitle: 'Silinəcək:',
+    deleted: {
+      reservations: 'bütün rezervasiyalar və onların əvvəlcədən sifarişləri',
+      feedback: 'bütün qonaq rəyləri',
+      orders: 'bütün hesablar (adisyonlar) və sifarişlər',
+      payments: 'bütün ödənişlər və bəxşişlər',
+      menu: 'hazırkı menyu (kateqoriyalar, yeməklər və şəkilləri)',
+    },
+    createdTitle: 'Yenidən yaradılacaq:',
+    created: {
+      menu: 'demo menyu: salatlar, isti yeməklər, desertlər, içkilər',
+      tables:
+        'M1-M6 masaları (1-ci mərtəbə) və K1-K5 kabinetləri (2-ci mərtəbə)',
+      rules: 'rezervasiya qaydaları: aktiv, 1 gün qabaqcadan, depozitsiz',
+      samples: 'bu gün üçün 3 nümunə rezervasiya və 2 nümunə rəy',
+    },
+    kept: 'İşçi hesabları və mövcud masaların QR kodları dəyişmir, çap olunmuş QR kodlar və linklər işləməyə davam edir.',
+    done: 'Demo sıfırlandı: menyuda {{menuItems}} yemək, {{tables}} masa, {{reservations}} rezervasiya, {{feedback}} rəy.',
+    failed: 'Demonu sıfırlamaq alınmadı. Yenidən cəhd edin.',
+  },
 }
