@@ -74,6 +74,8 @@ const en: Messages<typeof az> = {
     activateAria: 'Activate {{name}}',
     deactivate: 'Deactivate',
     activate: 'Activate',
+    demo: 'Demo restaurant',
+    demoAria: 'Make {{name}} a demo restaurant',
     empty: 'No restaurants yet.',
   },
   addManager: {

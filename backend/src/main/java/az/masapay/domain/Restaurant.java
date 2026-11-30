@@ -43,6 +43,13 @@ public class Restaurant extends BaseEntity {
 	@Column(nullable = false)
 	private boolean active = true;
 
+	/**
+	 * A demo restaurant (V35), switched on only by a super admin. Its manager may reset its
+	 * operational data and menu back to the demo set; real restaurants can never be reset.
+	 */
+	@Column(name = "is_demo", nullable = false)
+	private boolean demo;
+
 	/** iiko API login; stored encrypted (#157), never returned to clients in clear text. */
 	@Convert(converter = EncryptedStringConverter.class)
 	@Column(name = "iiko_api_login", length = 1024)

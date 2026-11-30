@@ -72,6 +72,8 @@ export default {
     activateAria: '{{name}} aktiv et',
     deactivate: 'Deaktiv et',
     activate: 'Aktiv et',
+    demo: 'Demo restoran',
+    demoAria: '{{name}} demo restoran olsun',
     empty: 'Hələ restoran yoxdur.',
   },
   addManager: {

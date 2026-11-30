@@ -39,6 +39,8 @@ export interface PlatformRestaurant {
   currency: string
   posType: PosType
   active: boolean
+  /** A demo restaurant: its manager can reset it from Settings. */
+  isDemo?: boolean
   createdAt: string
   managers: PlatformManager[]
   subscription: SubscriptionView
@@ -78,7 +80,7 @@ export const platformApi = api.injectEndpoints({
     }),
     updateRestaurant: build.mutation<
       PlatformRestaurant,
-      { id: string; name?: string; active?: boolean }
+      { id: string; name?: string; active?: boolean; isDemo?: boolean }
     >({
       query: ({ id, ...body }) => ({
         url: `${URL}/${id}`,

@@ -7,6 +7,7 @@ import {
   useMyRestaurantsQuery,
 } from '@/features/admin/settings/settings-api'
 import { SettingsForm } from '@/features/admin/settings/settings-form'
+import { DemoModeCard } from '@/features/admin/settings/demo-mode-card'
 import { ReservationRulesSection } from '@/features/admin/reservations/reservation-rules-section'
 import { ChangePasswordForm } from '@/features/auth/change-password-form'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -41,6 +42,7 @@ function RestaurantSettings() {
   const restaurants = useMyRestaurantsQuery()
   const [chosen, setChosen] = useState<string | null>(null)
   const restaurantId = chosen ?? restaurants.data?.[0]?.id ?? null
+  const restaurant = restaurants.data?.find((r) => r.id === restaurantId)
 
   const settings = useIntegrationSettingsQuery(restaurantId ?? '', {
     skip: !restaurantId,
@@ -78,6 +80,7 @@ function RestaurantSettings() {
       {(restaurants.isError || settings.isError) && (
         <p className="text-sm text-destructive">{t('page.loadFailed')}</p>
       )}
+      {restaurant?.isDemo && <DemoModeCard restaurantId={restaurant.id} />}
       {settings.data && <SettingsForm settings={settings.data} />}
       {restaurantId && <ReservationRulesSection restaurantId={restaurantId} />}
     </>

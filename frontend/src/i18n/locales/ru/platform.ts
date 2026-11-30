@@ -74,6 +74,8 @@ const ru: Messages<typeof az> = {
     activateAria: 'Включить {{name}}',
     deactivate: 'Отключить',
     activate: 'Включить',
+    demo: 'Демо-ресторан',
+    demoAria: 'Сделать {{name}} демо-рестораном',
     empty: 'Ресторанов пока нет.',
   },
   addManager: {
