@@ -129,6 +129,7 @@ public class DemoResetService {
 
 	@Transactional
 	public DemoResetSummary reset(UUID restaurantId, AuthenticatedUser caller) {
+		wiper.lockRestaurant(restaurantId);
 		Restaurant restaurant = restaurantRepository.findById(restaurantId)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurant not found"));
 		checkAccess(caller, restaurantId);
@@ -136,7 +137,6 @@ public class DemoResetService {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, NOT_A_DEMO_RESTAURANT);
 		}
 
-		wiper.lockRestaurant(restaurantId);
 		wiper.deleteVisits(restaurantId);
 		wiper.deleteMenu(restaurantId);
 

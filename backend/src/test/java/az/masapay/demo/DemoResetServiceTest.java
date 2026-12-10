@@ -4,11 +4,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import az.masapay.domain.MenuCategory;
@@ -181,7 +181,8 @@ class DemoResetServiceTest {
 	void aWaiterOrAnotherRestaurantsManagerCannotReset() {
 		assertStatus(() -> service.reset(demo.getId(), demoWaiter), HttpStatus.FORBIDDEN, null);
 		assertStatus(() -> service.reset(demo.getId(), otherManager), HttpStatus.FORBIDDEN, null);
-		verifyNoInteractions(wiper);
+		verify(wiper, never()).deleteVisits(any());
+		verify(wiper, never()).deleteMenu(any());
 	}
 
 	@Test
@@ -190,7 +191,8 @@ class DemoResetServiceTest {
 				DemoResetService.NOT_A_DEMO_RESTAURANT);
 		assertStatus(() -> service.reset(other.getId(), superAdmin), HttpStatus.CONFLICT,
 				DemoResetService.NOT_A_DEMO_RESTAURANT);
-		verifyNoInteractions(wiper);
+		verify(wiper, never()).deleteVisits(any());
+		verify(wiper, never()).deleteMenu(any());
 	}
 
 	@Test
@@ -204,7 +206,9 @@ class DemoResetServiceTest {
 		DemoResetSummary summary = service.reset(demo.getId(), demoManager);
 
 		assertThat(summary).isEqualTo(new DemoResetSummary(11, 11, 3, 2));
-		verify(wiper).lockRestaurant(demo.getId());
+		var order = inOrder(wiper, restaurantRepository);
+		order.verify(wiper).lockRestaurant(demo.getId());
+		order.verify(restaurantRepository).findById(demo.getId());
 		verify(wiper).deleteVisits(demo.getId());
 		verify(wiper).deleteMenu(demo.getId());
 		verify(wiper, never()).deleteVisits(other.getId());
